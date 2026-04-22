@@ -13,16 +13,18 @@ export interface CartItem {
   category?: string;
 }
 
+export type PaymentMethod = 'upi' | 'card' | 'netbanking' | 'wallet' | 'cod';
+
 interface CartState {
   items: CartItem[];
   selectedShipping: 'pickup' | 'home';
-  selectedPayment: 'card' | 'upi' | 'wallet';
+  selectedPayment: PaymentMethod;
   isCartOpen: boolean;
   addItem: (item: CartItem) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   setShipping: (mode: 'pickup' | 'home') => void;
-  setPayment: (method: 'card' | 'upi' | 'wallet') => void;
+  setPayment: (method: PaymentMethod) => void;
   toggleCart: () => void;
   openCart: () => void;
   closeCart: () => void;

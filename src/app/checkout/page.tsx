@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useCartStore } from '@/store/useCartStore';
+import { useCartStore, PaymentMethod } from '@/store/useCartStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, MapPin, CreditCard, ChevronRight, CheckCircle2, Wallet, Smartphone, Banknote, ShoppingBag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-const PAYMENT_METHODS = [
+const PAYMENT_METHODS: { id: PaymentMethod; label: string; icon: any; desc: string }[] = [
   { id: 'upi', label: 'UPI', icon: Smartphone, desc: 'Pay via any UPI app' },
   { id: 'card', label: 'Credit / Debit Card', icon: CreditCard, desc: 'Visa, MasterCard, RuPay' },
   { id: 'netbanking', label: 'Net Banking', icon: Banknote, desc: 'All major banks' },
@@ -22,7 +22,7 @@ export default function CheckoutPage() {
   const { items, clearCart, getCartTotal, selectedShipping, selectedPayment: storePayment } = useCartStore();
   const { user } = useAuthStore();
   const [isProcessing, setIsProcessing] = useState(false);
-  const [selectedPayment, setSelectedPayment] = useState(storePayment || 'upi');
+  const [selectedPayment, setSelectedPayment] = useState<PaymentMethod>(storePayment || 'upi');
   const [upiId, setUpiId] = useState('');
   const [address, setAddress] = useState({
     name: user?.name || '',
